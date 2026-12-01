@@ -6,9 +6,8 @@
     $emprestimo = new Emprestimo();
 
     // Definir os valores dos atributos a partir do form
-    $emprestimo->setCodigo($_POST['codigo']);
-    $emprestimo->setDataEmprestimo($_POST['data_emprestimo']);
-    $emprestimo->setDataDevolucao($_POST['data_devolucao']);
+    $emprestimo->setData_emprestimo($_POST['data_emprestimo']);
+    $emprestimo->setData_devolucao($_POST['data_devolucao']);
     
 
     // Instanciar um objeto da Usuario
@@ -25,5 +24,5 @@
     $dao->create($emprestimo);
 
     // Redirecionar para o index (COMENTAR CASO NÃO FUNCIONE)
-    //header('Location: index.php');
+    header('Location: index.php');
     

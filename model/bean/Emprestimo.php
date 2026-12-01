@@ -4,10 +4,9 @@
 class Emprestimo {
 
     private $id;
-    private $codigo;
+
     private $data_emprestimo;
     private $data_devolucao;
-    private $livro;
     private $usuario;
 
     public function getId() {
@@ -26,19 +25,19 @@ class Emprestimo {
         $this->codigo = $codigo;
     }
 
-    public function getDataEmprestimo() {
+    public function getData_emprestimo() {
         return $this->data_emprestimo;
     }
 
-    public function setDataEmprestimo($data) {
+    public function setData_emprestimo($data) {
         $this->data_emprestimo = $data;
     }
 
-    public function getDataDevolucao() {
+    public function getData_devolucao() {
         return $this->data_devolucao;
     }
 
-    public function setDataDevolucao($data) {
+    public function setData_devolucao($data) {
         $this->data_devolucao = $data;
     }
 

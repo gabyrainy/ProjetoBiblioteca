@@ -6,20 +6,18 @@ class EmprestimoDAO {
         try {
             $query = BD::getConexao()->prepare(
                 "INSERT INTO emprestimo
-                (codigo, data_emprestimo, data_devolucao, usuario_id_usuario)
-                VALUES (:c, :e, :d, :i,)"
+                (data_emprestimo, data_devolucao, usuario_id_usuario)
+                VALUES (:e, :d, :i)"
             );
 
-            $query->bindValue(':c', $emprestimo->getCodigo());
-            $query->bindValue(':e', $emprestimo->getDataEmprestimo());
-            $query->bindValue(':d', $emprestimo->getDataDevolucao());
-            
+            $query->bindValue(':e', $emprestimo->getData_emprestimo());
+            $query->bindValue(':d', $emprestimo->getData_devolucao());
             $query->bindValue(':i', $emprestimo->getUsuario()->getId());
 
             $query->execute();
 
         } catch(PDOException $e) {
-           echo "Erro #1: " . $e->getMessage();
+            echo "Erro #1: " . $e->getMessage();
         }
     }
 
@@ -38,10 +36,8 @@ class EmprestimoDAO {
                 $emprestimo = new Emprestimo();
 
                 $emprestimo->setId($linha['id_emprestimo']);
-                $emprestimo->setCodigo($linha['codigo']);
-                $emprestimo->setDataEmprestimo($linha['data_emprestimo']);
-                $emprestimo->setDataDevolucao($linha['data_devolucao']);
-                
+                $emprestimo->setData_emprestimo($linha['data_emprestimo']);
+                $emprestimo->setData_devolucao($linha['data_devolucao']);
 
                 $daoUsuario = new UsuarioDAO();
                 $usuario = $daoUsuario->find($linha['usuario_id_usuario']);
@@ -73,13 +69,12 @@ class EmprestimoDAO {
                 $emprestimo = new Emprestimo();
 
                 $emprestimo->setId($linha['id_emprestimo']);
-                $emprestimo->setCodigo($linha['codigo']);
-                $emprestimo->setDataEmprestimo($linha['data_emprestimo']);
-                $emprestimo->setDataDevolucao($linha['data_devolucao']);
-                
+                $emprestimo->setData_emprestimo($linha['data_emprestimo']);
+                $emprestimo->setData_devolucao($linha['data_devolucao']);
 
                 $daoUsuario = new UsuarioDAO();
                 $usuario = $daoUsuario->find($linha['usuario_id_usuario']);
+
                 $emprestimo->setUsuario($usuario);
 
                 return $emprestimo;
@@ -96,14 +91,14 @@ class EmprestimoDAO {
         try {
             $query = BD::getConexao()->prepare(
                 "UPDATE emprestimo
-                SET codigo = :c, data_emprestimo = :e, data_devolucao = :d, = :l,usuario_id_usuario = :u
+                SET data_emprestimo = :e,
+                    data_devolucao = :d,
+                    usuario_id_usuario = :u
                 WHERE id_emprestimo = :i"
             );
 
-            $query->bindValue(':c', $emprestimo->getCodigo());
-            $query->bindValue(':e', $emprestimo->getDataEmprestimo());
-            $query->bindValue(':d', $emprestimo->getDataDevolucao());
-            $query->bindValue(':l', $emprestimo->getLivro());
+            $query->bindValue(':e', $emprestimo->getData_emprestimo());
+            $query->bindValue(':d', $emprestimo->getData_devolucao());
             $query->bindValue(':u', $emprestimo->getUsuario()->getId());
             $query->bindValue(':i', $emprestimo->getId(), PDO::PARAM_INT);
 

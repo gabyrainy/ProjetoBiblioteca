@@ -374,16 +374,12 @@
             <form action="insert.php" method="post">
                 
                 <div class="form-group">
-                    <label for="codigo">Codigo do Livro </label>
-                    <input type="text" name="codigo" class="form-control">
-                </div>
-                <div class="form-group">
                     <label for="data_emprestimo">Data Emprestimo</label>
-                    <input type="data_emprestimo" name="data_emprestimo" class="form-control">
+                    <input type="date" name="data_emprestimo" class="form-control">
                 </div>
                 <div class="form-group">
                     <label for="data_devolucao">Data de Devolição</label>
-                    <input type="text" name="data_devolucao" class="form-control">
+                    <input type="date" name="data_devolucao" class="form-control">
                 </div>
               
 

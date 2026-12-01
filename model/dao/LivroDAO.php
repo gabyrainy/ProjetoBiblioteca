@@ -7,7 +7,7 @@
                     VALUES (:a, :s, :t, :e, :i)"
                 );
                 $query->bindValue(':a', $livro->getAnoLancamento(), PDO::PARAM_STR);
-                $query->bindValue(':s', $livro->getSinopse(), PDO::PARAM_INT);
+                $query->bindValue(':s', $livro->getSinopse(), PDO::PARAM_STR);
                 $query->bindValue(':t', $livro->getTitulo(), PDO::PARAM_STR);
                 $query->bindValue(':e', $livro->getExemplares(), PDO::PARAM_INT);
                 // Bind para a chave estrangeira
@@ -72,6 +72,11 @@
                     $livro->setSinopse($linha['sinopse']);
                     $livro->setTitulo($linha['titulo']);
                     $livro->setExemplares($linha['exemplares']);
+                    //Atributos da associação (com Categoria)
+                    $daoCategoria = new CategoriaDAO();
+                    $categoria = $daoCategoria->find($linha['categoria_id_categoria']);
+                    $livro->setCategoria($categoria);
+
                 }
                 
                 return $livro;
@@ -85,13 +90,14 @@
             try {
                 $query = BD::getConexao()->prepare(
                     "UPDATE livro
-                    SET titulo = :t, ano_lancamento = :a, sinopse = :s, exemplares = :e, id_categoria = :c,
+                    SET titulo = :t, ano_lancamento = :a, sinopse = :s, exemplares = :e, categoria_id_categoria = :c
                     WHERE id_livro = :i"
                 );
-                $query->bindValue(':a', $livro->getAnoLancamento(), PDO::PARAM_INT);
-                $query->bindValue(':s', $livro->getSinopse(), PDO::PARAM_STR);
                 $query->bindValue(':t', $livro->getTitulo(), PDO::PARAM_STR);
+                $query->bindValue(':a', $livro->getAnoLancamento(), PDO::PARAM_INT);
+                $query->bindValue(':s', $livro->getSinopse(), PDO::PARAM_STR);                
                 $query->bindValue(':e', $livro->getExemplares(), PDO::PARAM_INT);
+                $query->bindValue(':c', $livro->getCategoria() ->getId(), PDO::PARAM_INT);
                 $query->bindValue(':i', $livro->getId(), PDO::PARAM_INT);
 
                 if(!$query->execute()) {

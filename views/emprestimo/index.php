@@ -293,7 +293,7 @@
       <a
         class="navbar-brand col-md-3 col-lg-2 me-0 px-3 fs-6 text-white"
         href="#"
-        >Locadora em Classe</a
+        >Biblioteca</a
       >
       <ul class="navbar-nav flex-row d-md-none">
         <li class="nav-item text-nowrap">
@@ -379,17 +379,16 @@
             <table class="table table-hover">
                 <tr>
                     <th>ID</th>
-                    <th>Codigo</th>
                     <th>Data Emprestimo</th>
                     <th>Data Devolução</th>
-                    <th>Livro</th>
+                    
                 </tr>
-                <?php foreach($dao->read() as $emprestimo) : ?>
+                <?php foreach($dao->read() as $emprestimo ): ?>
                     <tr>
                         <td><?= $emprestimo->getId() ?></td>
-                        <td><?= $emprestimo->getCodigoo() ?></td>
                         <td><?= $emprestimo->getData_Emprestimo() ?></td>
                         <td><?= $emprestimo->getData_Devolucao() ?></td>
+                        
                         <td>
                           <a title="Editar" href="edit.php?id=<?= $emprestimo->getId() ?>">
                             <i class="bi bi-pencil"></i>
